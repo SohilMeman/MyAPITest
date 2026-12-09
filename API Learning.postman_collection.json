@@ -1,0 +1,260 @@
+{
+  "info": {
+    "_postman_id": "9570f47a-ff5d-4794-8a2d-bb593048b5fe",
+    "name": "API Learning",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6349466"
+  },
+  "item": [
+    {
+      "name": "Get User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/objects/7",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "objects",
+            "7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateUser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "",
+              "    var response = pm.response.json();",
+              "",
+              "    var ProductId = response.id;",
+              "",
+              "    if (ProductId) {",
+              "        pm.collectionVariables.set(\"ProductId\", ProductId);",
+              "",
+              "        console.log(\"ProductID is \" + ProductId);",
+              "    } else {",
+              "        console.log(\"Product ID not found in response\");",
+              "    }",
+              "}",
+              "",
+              "pm.test(\"Response time is less than 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test(\"Verify the product name\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"Apple Mac Book Air - 2026\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"{{product}}\",\r\n    \"data\": {\r\n        \"year\": {{year}},\r\n        \"price\": {{price}},\r\n        \"CPU model\": \"{{$randomCountry}}\",\r\n        \"Hard disk size\": \"1 TB\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/objects/",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "objects",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test(\"Response body contains the updated name\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"Apple MacBook Pro 16-2026\");",
+              "});",
+              "",
+              "pm.test(\"Body matches string\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"updatedAt\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"name\": \"Apple MacBook Pro 16-2026\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/objects/{{ProductId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "objects",
+            "{{ProductId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update all details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test(\"Body matches string\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"Apple MacBook Pro 16-2026\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Apple MacBook Pro 16-2026\",\r\n    \"data\": {\r\n        \"year\": 2026,\r\n        \"price\": 1500,\r\n        \"CPU model\": \"Intel Core i9\",\r\n        \"Hard disk size\": \"2 TB\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/objects/{{ProductId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "objects",
+            "{{ProductId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/objects/{{ProductId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "objects",
+            "{{ProductId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "product",
+      "value": "Apple Mac Book Air - 2026"
+    },
+    {
+      "key": "price",
+      "value": "1800"
+    },
+    {
+      "key": "year",
+      "value": "2026"
+    },
+    {
+      "key": "ProductId",
+      "value": "ff808181a2289a8e01a2384431f85b58"
+    }
+  ]
+}
